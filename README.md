@@ -147,7 +147,7 @@ Gender representation varied considerably across the 14 CRediT roles. Women acco
 In *PLOS ONE*, women's mean share of contributors was highest in Investigation (42.9%), followed by Writing – original draft (41.9%) and Data curation (41.6%). The lowest shares were observed in Software (30.6%) and Supervision (31.6%).
 
 <p align="center">
-  <img src="assets/figures/fig3_plos_one.png" width="950" alt="Gender representation across contribution roles in PLOS ONE">
+  <img src="figures/fig3_plos_one.png" width="950" alt="Gender representation across contribution roles in PLOS ONE">
 </p>
 
 <p align="center">
