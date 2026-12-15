@@ -1,0 +1,29 @@
+﻿journal,panel,category,role,base_n,recorded_n,classified_n,coverage,women_share,men_share
+PLOS ONE,a,Conceptual design and presentation,Conceptualization,66509,63872,63871,0.96035123,0.35486578,0.64513422
+PLOS ONE,a,Conceptual design and presentation,Methodology,66509,60084,60084,0.90339653,0.38485192,0.61514808
+PLOS ONE,a,Conceptual design and presentation,Supervision,66509,56116,56114,0.84373543,0.31582500,0.68417500
+PLOS ONE,a,Conceptual design and presentation,Project administration,66509,47155,47152,0.70900179,0.37383057,0.62616943
+PLOS ONE,a,Conceptual design and presentation,Writing – original draft,66509,65856,65854,0.99018178,0.41914711,0.58085289
+PLOS ONE,a,Conceptual design and presentation,Writing – review & editing,66509,64034,64032,0.96278699,0.36019303,0.63980697
+PLOS ONE,a,Conceptual design and presentation,Visualization,66509,37471,37470,0.56339743,0.39612308,0.60387692
+PLOS ONE,a,Technical execution and support,Investigation,66509,57058,57057,0.85789893,0.42902988,0.57097012
+PLOS ONE,a,Technical execution and support,Formal analysis,66509,61218,61216,0.92044686,0.40461045,0.59538955
+PLOS ONE,a,Technical execution and support,Data curation,66509,52303,52303,0.78640485,0.41611158,0.58388842
+PLOS ONE,a,Technical execution and support,Software,66509,26432,26430,0.39741990,0.30576933,0.69423067
+PLOS ONE,a,Technical execution and support,Validation,66509,38320,38319,0.57616262,0.37159547,0.62840453
+PLOS ONE,a,Technical execution and support,Funding acquisition,66509,45484,45482,0.68387737,0.32833122,0.67166878
+PLOS ONE,a,Technical execution and support,Resources,66509,39395,39391,0.59232585,0.33365805,0.66634195
+Nature and Science,a,Conceptual design and presentation,Conceptualization,4230,2561,2520,0.60543735,0.20002205,0.79997795
+Nature and Science,a,Conceptual design and presentation,Methodology,4230,3064,3007,0.72434988,0.21973648,0.78026352
+Nature and Science,a,Conceptual design and presentation,Supervision,4230,1830,1823,0.43262411,0.18660964,0.81339036
+Nature and Science,a,Conceptual design and presentation,Project administration,4230,466,458,0.11016548,0.26204136,0.73795864
+Nature and Science,a,Conceptual design and presentation,Writing – original draft,4230,4060,3727,0.95981087,0.21143007,0.78856993
+Nature and Science,a,Conceptual design and presentation,Writing – review & editing,4230,1857,765,0.43900709,0.24569780,0.75430220
+Nature and Science,a,Conceptual design and presentation,Visualization,4230,595,588,0.14066194,0.26314615,0.73685385
+Nature and Science,a,Technical execution and support,Investigation,4230,3574,3550,0.84491726,0.30874063,0.69125937
+Nature and Science,a,Technical execution and support,Formal analysis,4230,3867,3791,0.91418440,0.24213152,0.75786848
+Nature and Science,a,Technical execution and support,Data curation,4230,1098,1082,0.25957447,0.28789432,0.71210568
+Nature and Science,a,Technical execution and support,Software,4230,441,440,0.10425532,0.15571564,0.84428436
+Nature and Science,a,Technical execution and support,Validation,4230,187,183,0.04420804,0.33304485,0.66695515
+Nature and Science,a,Technical execution and support,Funding acquisition,4230,192,192,0.04539007,0.23159948,0.76840052
+Nature and Science,a,Technical execution and support,Resources,4230,2030,2016,0.47990544,0.28300858,0.71699142
