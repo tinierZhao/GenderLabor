@@ -1,0 +1,15 @@
+﻿group_id,group,role,credit_role
+g01,构思、统筹与表达,concept,研究构思
+g01,构思、统筹与表达,method,研究方法
+g01,构思、统筹与表达,supervise,监督
+g01,构思、统筹与表达,admin,项目管理
+g01,构思、统筹与表达,draft,初稿写作
+g01,构思、统筹与表达,review,审阅与编辑
+g01,构思、统筹与表达,visual,可视化
+g02,执行、分析与资源支持,invest,调查与实验
+g02,执行、分析与资源支持,analysis,正式分析
+g02,执行、分析与资源支持,curation,数据整理
+g02,执行、分析与资源支持,software,软件
+g02,执行、分析与资源支持,validate,验证
+g02,执行、分析与资源支持,funding,经费获取
+g02,执行、分析与资源支持,resources,资源提供

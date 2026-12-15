@@ -1,0 +1,233 @@
+---------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\Administrator\AppData\Local\Packages\openai.codex_2p2nqsd0c
+> 76g0\AC\#!sandbox.{49936163-b577-4d67-8c4c-1ff2854c61c2}\Temp\nature14_2\groupe
+> d_2.txt
+  log type:  text
+ opened on:  11 Dec 2026, 10:40:46
+
+. use "grouped_input.dta", clear
+
+. assert inlist(`cohort', 1, 2)
+
+. 
+. gen byte cohort = cond(journal_id == 1, 1, 2)
+
+. local shared_scale = inlist("`stage'", "shared", "compare")
+
+. if !`shared_scale' keep if cohort == `cohort'
+(106,227 observations deleted)
+
+. quietly summarize novelty, detail
+
+. local p1 = r(p1)
+
+. local p99 = r(p99)
+
+. gen double y_novelty = min(max(novelty, `p1'), `p99') if novelty < .
+(3 missing values generated)
+
+. quietly summarize y_novelty
+
+. local ymean = r(mean)
+
+. local ysd = r(sd)
+
+. quietly replace y_novelty = (y_novelty - `ymean') / `ysd'
+
+. if `shared_scale' keep if cohort == `cohort'
+
+. gen double y_disruption = 1000 * disruption if year <= 2021 & network_valid == 
+> 1
+(2,733 missing values generated)
+
+. gen double y_hit10 = 100 * hit10 if year <= 2021
+(2,733 missing values generated)
+
+. gen double y_cit3 = ln(1 + C3) if year <= 2020
+(3,778 missing values generated)
+
+. gen double y_cit5 = ln(1 + C5) if year <= 2018
+(5,768 missing values generated)
+
+. keep if team_n == team_f + team_m & team_f > 0 & team_m > 0
+(1,125 observations deleted)
+
+. gen double team_share = team_f / team_n
+
+. gen double log_team = ln(team_n)
+
+. gen double log_inst = ln(1 + institution_count)
+
+. local controls "c.team_share##c.team_share c.log_team c.log_inst c.roles_n i.ye
+> ar i.field_id i.journal_id"
+
+. ds n_g*
+n_g01  n_g02
+
+. local groups = r(varlist)
+
+. local sensitivity = "`stage'" == "sensitivity"
+
+. 
+. tempname results
+
+. postfile `results' byte cohort str5 group_id str12 outcome str8 exposure str12 
+> spec ///
+>     long n n_low n_high n_other double estimate se ci_low ci_high p ///
+>     using "grouped_`cohort'.dta", replace
+(file grouped_2.dta not found)
+
+. if `sensitivity' {
+.     preserve
+.         import delimited "candidates.csv", clear varnames(1) stringcols(_all)
+.         local filters ""
+.         forvalues i = 1/`=_N' {
+  2.             local filters "`filters' `=group_id[`i']'x`=outcome[`i']'x`=expo
+> sure[`i']'"
+  3.         }
+.     restore
+.     local specs "common field_year composition untrimmed early cit3matched cit5
+> "
+. }
+
+. else local specs "main"
+
+. if "`stage'" == "compare" {
+.     preserve
+.         import delimited "group_registry.csv", clear varnames(1) stringcols(_al
+> l)
+.         keep if inlist(scheme, "sss3", "stages4") & group_id != ""
+.         quietly levelsof group_id, local(compare_groups) clean
+.     restore
+.     local groups ""
+.     foreach id of local compare_groups {
+  2.         local groups "`groups' n_`id'"
+  3.     }
+.     local specs "main common field_year"
+. }
+
+. if "`stage'" == "nature14" local specs "main common field_year composition"
+
+. egen field_year = group(year field_id)
+
+. 
+. local outcomes "novelty disruption hit10 cit3"
+
+. local exposures "mix cowork female"
+
+. if "`stage'" == "shared" local outcomes "novelty"
+
+. if "`stage'" == "nature14" {
+.     local outcomes "disruption hit10 cit3"
+.     local exposures "cowork"
+. }
+
+. foreach outcome of local outcomes {
+  2.     foreach col of local groups {
+  3.         local id = substr("`col'", 3, .)
+  4.         quietly gen byte use_row = `col' >= 2 & `col' == f_`id' + m_`id' & y
+> _`outcome' < .
+  5.         quietly gen byte role_size = min(`col', 10)
+  6.         quietly gen byte group_mix = f_`id' > 0 & m_`id' > 0
+  7.         quietly gen double share10 = 10 * f_`id' / `col' if use_row
+  8.         local parts "i.r_`id'"
+  9.         foreach exposure of local exposures {
+ 10.             if `sensitivity' & strpos(" `filters' ", " `id'x`outcome'x`expos
+> ure' ") == 0 continue
+ 11.             local extra "1"
+ 12.             local x "group_mix"
+ 13.             if "`exposure'" == "cowork" {
+ 14.                 local extra "group_mix & r_`id' >= 2"
+ 15.                 local x "w_`id'"
+ 16.             }
+ 17.             if "`exposure'" == "female" local x "share10"
+ 18.             foreach spec of local specs {
+ 19.                 if "`spec'" == "untrimmed" & "`outcome'" != "novelty" contin
+> ue
+ 20.                 if "`spec'" == "composition" & "`exposure'" != "cowork" cont
+> inue
+ 21.                 if "`spec'" == "cit5" & "`outcome'" != "cit3" continue
+ 22.                 if inlist("`spec'", "early", "cit3matched") & "`outcome'" !=
+>  "cit3" continue
+ 23.                 local depvar "y_`outcome'"
+ 24.                 if "`spec'" == "untrimmed" local depvar "novelty"
+ 25.                 if "`spec'" == "cit5" local depvar "y_cit5"
+ 26.                 local sample "use_row & (`extra') & `depvar' < ."
+ 27.                 if "`spec'" == "common" local sample "`sample' & inrange(yea
+> r, 2018, 2020)"
+ 28.                 if "`spec'" == "early" local sample "`sample' & inrange(year
+> , 2016, 2017)"
+ 29.                 if inlist("`spec'", "cit3matched", "cit5") local sample "`sa
+> mple' & y_cit5 < ."
+ 30.                 quietly count if `sample'
+ 31.                 local n = r(N)
+ 32.                 quietly count if `sample' & `x' == 0
+ 33.                 local low = r(N)
+ 34.                 local hi_value = cond("`exposure'" == "female", 10, 1)
+ 35.                 quietly count if `sample' & `x' == `hi_value'
+ 36.                 local high = r(N)
+ 37.                 local other = `n' - `low' - `high'
+ 38.                 if `n' < 25 | ("`exposure'" != "female" & min(`low', `high')
+>  < 5) {
+ 39.                     post `results' (`cohort') ("`id'") ("`outcome'") ("`expo
+> sure'") ("`spec'") ///
+>                         (`n') (`low') (`high') (`other') (.) (.) (.) (.) (.)
+ 40.                     continue
+ 41.                 }
+ 42.                 if "`spec'" == "field_year" {
+ 43.                     capture quietly areg `depvar' `x' i.role_size `parts' //
+> /
+>                         c.team_share##c.team_share c.log_team c.log_inst c.role
+> s_n i.journal_id ///
+>                         if `sample', absorb(field_year) vce(robust)
+ 44.                 }
+ 45.                 else {
+ 46.                     local composition ""
+ 47.                     if "`spec'" == "composition" local composition "c.share1
+> 0##c.share10"
+ 48.                     capture quietly regress `depvar' `x' i.role_size `parts'
+>  `controls' `composition' if `sample', vce(robust)
+ 49.                 }
+ 50.                 if _rc == 0 {
+ 51.                     capture quietly lincom `x'
+ 52.                     if _rc == 0 & r(se) > 0 & r(se) < . {
+ 53.                         post `results' (`cohort') ("`id'") ("`outcome'") ("`
+> exposure'") ("`spec'") ///
+>                             (e(N)) (`low') (`high') (`other') (r(estimate)) (r(
+> se)) (r(lb)) (r(ub)) (r(p))
+ 54.                         continue
+ 55.                     }
+ 56.                 }
+ 57.                 post `results' (`cohort') ("`id'") ("`outcome'") ("`exposure
+> '") ("`spec'") ///
+>                     (`n') (`low') (`high') (`other') (.) (.) (.) (.) (.)
+ 58.             }
+ 59.         }
+ 60.         drop use_row role_size group_mix share10
+ 61.     }
+ 62.     display "Finished cohort `cohort', `outcome'"
+ 63. }
+Finished cohort 2, disruption
+Finished cohort 2, hit10
+Finished cohort 2, cit3
+
+. postclose `results'
+
+. use "grouped_`cohort'.dta", clear
+
+. export delimited using "grouped_`cohort'.csv", replace
+(file grouped_2.csv not found)
+file grouped_2.csv saved
+
+. display "GROUPED RUN COMPLETE"
+GROUPED RUN COMPLETE
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\Administrator\AppData\Local\Packages\openai.codex_2p2nqsd0c
+> 76g0\AC\#!sandbox.{49936163-b577-4d67-8c4c-1ff2854c61c2}\Temp\nature14_2\groupe
+> d_2.txt
+  log type:  text
+ closed on:  11 Dec 2026, 10:40:48
+---------------------------------------------------------------------------------
